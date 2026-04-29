@@ -1,0 +1,209 @@
+Gymnázium, Praha 6, Arabská 14
+Programování
+Ročníkový projekt
+
+Textová závodní hra
+
+
+
+Mgr. Jan Lána
+duben 2026, Oliver Hyan, 1.E
+
+
+
+
+Prohlášení
+
+Prohlašuji, že jsem jediným autorem tohoto projektu, všechny citace jsou řádně označené a všechna použitá literatura a další zdroje jsou v práci uvedené. Tímto dle zákona 121/2000 Sb. (tzv. Autorský zákon) ve znění pozdějších předpisů uděluji bezúplatně škole Gymnázium, Praha 6, Arabská14 oprávnění k výkonu práva na rozmnožování díla (§ 13) a práva na sdělování díla veřejnosti (§ 18) na dobu časově neomezenou a bez omezení územního rozsahu.
+
+
+
+
+V Praze dne 30. dubna 2026 ____________________
+
+
+Anotace
+Tento projekt představuje textovou závodní hru vytvořenou v programovacím jazyce Java. Hráč se během závodu rozhoduje mezi různými možnostmi, které ovlivňují průběh hry, jeho pozici, stav vozidla a množství paliva. Program kombinuje pevně definované herní situace s náhodnými prvky, čímž vytváří variabilní průběh každé hry.
+Cílem projektu bylo vytvořit jednoduchou, ale zajímavou konzolovou aplikaci, která simuluje opravdový závod. Využívá podmínkových konstrukcí, cyklů a práce se požadavky od uživatele.
+Projekt je zaměřen na spojení předem daného kódu, vstup zadaným hráčem a element náhody.
+
+Abstract
+This project represents a text based racing game developed in the Java programming language. During the race, the player makes decisions that affect the course of the game, vehicle condition, fuel consumption, and final position.
+The application combines predefined racing scenarios with random events to ensure that each gameplay session differs from the previous one. The main objective was to create an engaging console-based game while demonstrating fundamental programming concepts such as loops, conditions, input validation, and logical decision-making.
+The project focuses on creating an interactive environment where the player experiences a racing simulation through text output and strategic choices.
+
+
+
+
+
+
+
+Zadání projektu
+
+Tento projekt je zaměřený na textovou závodní hru v programovacím jazyce Java, ve které hráč svými rozhodnutími ovlivňuje průběh a výsledek hry. Během hraní se objevují různé situace a překážky, na které musí hráč reagovat.
+Rozhodl jsem se vytvořit textovou hru hlavně proto, že není potřeba vytvořit složitou grafiku. Díky tomu jsem se mohl více soustředit na samotné programování, fungování hry a práci s podmínkami nebo rozhodováním uživatele.
+Cílem projektu bylo ukázat, že i pomocí jednodušších programovacích příkazů lze vytvořit zajímavou a interaktivní aplikaci, která reaguje na vstupy od uživatele.
+
+
+
+
+
+Obsah
+Prohlášení	1
+Anotace	2
+Abstract	2
+Zadání projektu	3
+Obsah	4
+1. Úvod	5
+2. Popis projektu	5
+3. Návrh a řešení	5
+4. Problematika	6
+4.1 Validace vstupu	6
+4.2 Problematika s pořadím hráče	6
+4.3 Vyvážení hry	6
+5. Technologie	7
+6. Datové struktury a logika programu	7
+7. Implementace	8
+8. Vstup a výstup programu	9
+9. Uživatelské rozhraní	9
+10. Závěr	10
+11. Seznam literatury	11
+
+
+
+
+
+Úvod
+Tento projekt vznikl jako jednoduchá simulace závodů, kde hráč svými rozhodnutími ovlivňuje průběh celé hry.
+Textovou hru jsem si vybral hlavně proto, že není potřeba vytvořit složitou grafiku a člověk se může více zaměřit na samotné fungování programu. Projekt zároveň ukazuje, že i pomocí základních programovacích příkazů lze vytvořit interaktivní aplikaci, která reaguje na to, co uživatel zadá.
+Popis projektu
+Projekt představuje závodní simulaci probíhající v konzoli. Hráč se účastní závodu a v několika kolech rozhoduje o svých akcích. Každé rozhodnutí může ovlivnit:
+pořadí v závodu
+množství paliva
+poškození vozidla
+konečný výsledek
+Hra obsahuje několik individuálních situací, co ovlivňují následující průběh:
+Start závodu-Hráč volí styl startu.
+Rozhodování během závodu-Každé kolo obsahuje jinou situaci.
+Kontrola stavu-Po každém kole je zobrazen aktuální stav.
+Vyhodnocení -Na konci programu je hráči zobrazen výsledek.
+
+Návrh a řešení
+Při návrhu programu jsem vytvořil jednoduchou strukturu, která bude přehledná.
+Program je rozdělen na:
+hlavní dění
+jednotlivé situace
+kontrolní systém
+závěrečné vyhodnocení
+Použití oddělených částí umožňuje snadnější úpravy a rozšiřování.
+
+
+Hlavní princip návrhu:
+každá část závodu představuje jinou situaci
+hráč vždy vybírá z dvou možností
+hra reaguje na výběr
+výsledky ovlivňují další průběh
+
+Problematika
+Během vývoje bylo potřeba řešit několik problémů. Obeznámím vás s těmito problémy v této kapitole.
+ 	4.1 Validace vstupu
+Uživatel mohl zadat:
+text místo čísla
+číslo mimo rozsah možností
+Proto bylo nutné vytvořit záchytku, která chytne případný omyl uživatele a na chybu ho upozorní.
+4.2 Problematika s pořadím hráče
+Pořadí nesmělo být:
+záporné
+nulové
+vyšší než maximální počet závodníků
+4.3 Vyvážení hry
+Bylo potřeba nastavit:
+poškození, tak aby byli uvěřitelné
+rozumnou spotřebu paliva
+spravedlivou náhodnost
+
+Technologie
+Projekt byl vytvořen v programovacím jazyce Java. Pro vývoj programu bylo použito vývojové prostředí IntelliJ IDEA. Hra funguje v konzolovém rozhraní, kde se jednotlivé informace a průběh hry zobrazují pomocí příkazu System.out.println().
+Obrázek 1 - úvod hry
+Pro načítání vstupů od uživatele byla využita třída Scanner[1], díky které může hráč zadávat své volby během hry. Náhodné situace a hodnoty ve hře byly vytvořeny pomocí třídy Random [2].
+Datové struktury a logika programu
+Program využívá jednoduché datové typy.
+Použité proměnné:
+Proměnná
+Význam
+
+
+pozice
+aktuální pořadí hráče
+
+
+palivo
+stav paliva
+
+
+poskozeni
+stav auta
+
+
+
+Logika programu:
+Program funguje na principu:
+zobrazení situace
+výběr hráče
+vyhodnocení
+aktualizace stavu
+pokračování
+Náhodné události:
+Některé situace využívají generátor náhodných čísel, a nebo samotné situace jsou zcela náhodné.
+To zajišťuje, že každá hra může mít trochu odlišný průběh, je méně předvídatelná a pro hráče díky tomu zábavnější. Hráč si hru může díky tomu zahrát klidně vícekrát.
+Obrázek 2 - cyklus if
+
+     7. Implementace
+Implementace byla provedena v jedné třídě.
+Hlavní části programu
+Hlavní část programu tvoří metoda main, která řídí celý průběh hry. Pro opakování herních situací a nabídek jsou využity smyčky while. Podmínky if rozhodují o tom, jak se bude konkrétní situace ve hře vyvíjet a jaký bude její výsledek.
+Metoda vypisStav()
+Metoda [3] zobrazuje informace o vozidle (pozice, palivo, poskozeni), aby si mohl hráč uvědomit riziko a mohl s informacemi naložit tak jak se mu zlíbí.
+Obrázek 3 - vypsiStav()
+
+     8. Vstup a výstup programu
+Vstup
+Program přijímá vstup od uživatele.
+Hráč zadává:
+číslo možnosti
+rozhodnutí v závodu
+Obrázek 4 - příklad možné otázky
+
+Výstup
+Program vypisuje:
+aktuální situaci
+stav auta
+změny pozice
+závěrečné hodnocení
+     9. Uživatelské rozhraní
+Program používá konzolové rozhraní. Výhody tohoto řešení jsou především jednoduchost, protože celý program je snadno pochopitelný a neobsahuje zbytečně složitou strukturu. Další výhodou je rychlé ovládání, jelikož uživatel pracuje jen s několika základními volbami v konzoli. V neposlední řadě je zde také snadná implementace, díky které je možné program rychle vytvořit i dále upravovat nebo rozšiřovat.
+
+
+
+Styl rozhraní
+Program pracuje v konzolovém rozhraní, takže vše probíhá přes textový výstup a vstup v terminálu.
+Mezi hlavní výhody patří jednoduchost celého řešení, protože není potřeba řešit grafiku ani složité uživatelské rozhraní. Ovládání je také rychlé a přehledné, protože hráč zadává jen základní textové příkazy. Další výhodou je snadná implementace, díky které se program lépe vytváří i upravuje.
+Přehlednost
+Hra je navržena tak, aby byla co nejvíce přehledná. Po každé akci hráč vidí aktuální informace o svém stavu, například svou pozici, množství paliva a případné poškození auta. K tomu se zobrazuje i krátký popis celkového stavu vozidla, aby měl hráč vždy jasnou představu o tom, jak na tom v závodě je.
+    10. Závěr
+Projekt splnil původní zadání. Vznikla funkční závodní hra, která kombinuje rozhodování hráče, náhodné události a správu zdrojů v rámci textové simulace.
+Výsledkem je interaktivní konzolová aplikace, která má pokaždé trochu jiný průběh a zároveň se jednoduše ovládá.
+Během práce na projektu jsem si procvičil hlavně práci s podmínkami a cykly, validaci vstupů od uživatele, logiku programu a celkovou práci s uživatelským vstupem.
+
+
+
+
+
+
+
+11. Seznam literatury
+[1] Scanner [online], poslední aktualizace  2026 [cit. 20. 4. 2026], itNetwork. Dostupné z WWW: <https://www.itnetwork.cz/java/zaklady/parsovani-hodnot-v-jave>
+
+[2] Random [online], poslední aktualizace  2026 [cit. 21. 4. 2026], Dos.Oracle. Dostupné z WWW: <https://docs.oracle.com/javase/8/docs/api/java/util/Random.html>
+
+[3] metody [online], poslední aktualizace  2026 [cit. 21. 4. 2026], Algoritmy.net. Dostupné z WWW: <algoritmy.net/article/21528/Metody-6>
