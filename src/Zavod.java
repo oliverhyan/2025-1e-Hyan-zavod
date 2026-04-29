@@ -193,7 +193,6 @@ public class Zavod {
 
 
 
-
         // 3situace
         System.out.println("\nNa trati jsou trosky po kontaktu jiných aut.");
 
